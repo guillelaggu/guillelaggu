@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b16"/>
+      <stop offset="50%" stop-color="#0b192c"/>
+      <stop offset="100%" stop-color="#061426"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#060b16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="297" rx="15" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+
+  <!-- Subtle Cherenkov / cosmic wave -->
+  <path d="M 0 245 Q 300 205 600 245 T 1200 235 L 1200 300 L 0 300 Z" fill="#0ea5e9" fill-opacity="0.08">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="M 0 245 Q 300 205 600 245 T 1200 235 L 1200 300 L 0 300 Z;
+              M 0 235 Q 300 270 600 230 T 1200 250 L 1200 300 L 0 300 Z;
+              M 0 245 Q 300 205 600 245 T 1200 235 L 1200 300 L 0 300 Z"/>
+  </path>
+
+  <!-- Twinkling stars / DOMs -->
+  <g fill="#7dd3fc">
+    <circle cx="920" cy="70" r="2.2"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="980" cy="115" r="1.8"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="1040" cy="60" r="2.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="1095" cy="130" r="2.0"><animate attributeName="opacity" values="1;0.3;1" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="1010" cy="175" r="2.2"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="1135" cy="85" r="1.6"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="875" cy="150" r="1.7"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="3.3s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- Neutrino track line -->
+  <line x1="860" y1="220" x2="1120" y2="55" stroke="url(#accent)" stroke-width="2" stroke-dasharray="6 6" opacity="0.65">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Text -->
+  <text x="72" y="108" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">
+    Guillermo Lagunas Gual
+  </text>
+  <rect x="72" y="124" width="420" height="4" rx="2" fill="url(#accent)"/>
+  <text x="72" y="166" font-family="'Segoe UI', Ubuntu, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#bae6fd">
+    PhD Student in Astroparticle Physics · IFIC (CSIC–UV)
+  </text>
+  <text x="72" y="202" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" fill="#94a3b8">
+    KM3NeT Neutrino Telescope · Machine Learning (XGBoost / Optuna) · C++ / ROOT · HPC
+  </text>
+</svg>

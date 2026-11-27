@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240">
+  <rect width="460" height="240" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="16" y="24" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8b949e">~/mediterranean/km3net_jellyfish.ascii</text>
+
+  <!-- Floating Jellyfish 1 -->
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="13" fill="#38bdf8">
+    <animateTransform attributeName="transform" type="translate" values="0,8; 0,-8; 0,8" dur="3.6s" repeatCount="indefinite"/>
+    <text x="95" y="88" fill="#a78bfa">  .---.  </text>
+    <text x="95" y="104" fill="#c084fc"> ( o o ) </text>
+    <text x="95" y="120" fill="#e879f9"> /=====\ </text>
+    <text x="95" y="136" fill="#38bdf8">  | | |  </text>
+    <text x="95" y="152" fill="#22d3ee">  ) ( )  </text>
+    <text x="95" y="168" fill="#0ea5e9">  ( ) (  </text>
+  </g>
+
+  <!-- Floating Jellyfish 2 -->
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#22d3ee">
+    <animateTransform attributeName="transform" type="translate" values="0,-6; 0,10; 0,-6" dur="4.2s" repeatCount="indefinite"/>
+    <text x="275" y="102" fill="#67e8f9">  .---.  </text>
+    <text x="275" y="117" fill="#38bdf8"> ( * * ) </text>
+    <text x="275" y="132" fill="#818cf8"> /~~~~~\ </text>
+    <text x="275" y="147" fill="#c084fc">  ( | )  </text>
+    <text x="275" y="162" fill="#a78bfa">  ) | (  </text>
+  </g>
+
+  <!-- Deep-sea Cherenkov bubbles -->
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#7dd3fc" opacity="0.6">
+    <text x="215" y="190">o<animate attributeName="y" values="210;45" dur="4.5s" repeatCount="indefinite"/></text>
+    <text x="370" y="170">·<animate attributeName="y" values="215;50" dur="3.8s" repeatCount="indefinite"/></text>
+    <text x="55" y="160">°<animate attributeName="y" values="205;55" dur="5.1s" repeatCount="indefinite"/></text>
+  </g>
+</svg>

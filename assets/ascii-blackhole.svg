@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240">
+  <rect width="460" height="240" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="16" y="24" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#8b949e">~/astrophysics/black_hole.ascii</text>
+
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="12" text-anchor="middle">
+    <!-- Accretion disk top -->
+    <text x="230" y="62" fill="#f59e0b" opacity="0.85">
+      . · : * ~ == [ ◯ ] == ~ * : · .
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/>
+    </text>
+    <text x="230" y="80" fill="#fbbf24">
+      · : * + = = - - - - - = = + * : ·
+      <animate attributeName="opacity" values="1;0.6;1" dur="2.0s" repeatCount="indefinite"/>
+    </text>
+    <!-- Event horizon -->
+    <text x="230" y="98" fill="#f97316">: * + = (  . · · .  ) = + * :</text>
+    <text x="230" y="116" fill="#fb923c">~ = + (    ███████    ) + = ~</text>
+    <text x="230" y="134" fill="#38bdf8">=== + (   █████████   ) + ===
+      <animate attributeName="fill" values="#38bdf8;#fbbf24;#38bdf8" dur="3.5s" repeatCount="indefinite"/>
+    </text>
+    <text x="230" y="152" fill="#fb923c">~ = + (    ███████    ) + = ~</text>
+    <text x="230" y="170" fill="#f97316">: * + = (  ' · · '  ) = + * :</text>
+    <!-- Accretion disk bottom -->
+    <text x="230" y="188" fill="#fbbf24">
+      · : * + = = - - - - - = = + * : ·
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2.0s" repeatCount="indefinite"/>
+    </text>
+    <text x="230" y="206" fill="#f59e0b" opacity="0.85">
+      . · : * ~ == [ ◯ ] == ~ * : · .
+      <animate attributeName="opacity" values="1;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+    </text>
+  </g>
+</svg>
