@@ -1,10 +1,10 @@
-"""Generate a GitSkins #4-inspired 'Contribution City' 3D dashboard SVG (zero watermark, real stats).
+"""Generate the 'Contribution City' 3D dashboard SVG (zero watermark, auto-updated daily by GitHub Actions).
 
-Combines live GitHub GraphQL contributions (when GITHUB_TOKEN / GH_PAT is provided) with
-real research commits stored in data/gitlab_commits.json (e.g. KM3NeT GitLab activity).
+- Queries live GitHub GraphQL contributions (uses GH_PAT if set to include private repos, else GITHUB_TOKEN).
+- Merges optional local/GitLab commit log from data/gitlab_commits.json.
+- Showcases only active km3net_pipeline project (no ANANAS).
 """
 import json
-import math
 import os
 import urllib.request
 from datetime import date, timedelta
@@ -79,7 +79,6 @@ def iso_project(gx: float, gy: float, gz: float, ox: float, oy: float, tw: float
 
 def build_svg(counts: dict[str, int], username: str) -> str:
     today = date.today()
-    # Last 14 weeks x 7 days (compact 14x7 dramatic isometric city block like GitSkins #4!)
     n_weeks = 14
     n_days = 7
     start = today - timedelta(days=n_weeks * n_days - 1)
@@ -95,14 +94,11 @@ def build_svg(counts: dict[str, int], username: str) -> str:
     busiest = max(counts.values(), default=0)
     max_cell = max((max(row) for row in grid), default=1) or 1
 
-    # City isometric origin (right half of upper panel)
     ox, oy = 560.0, 128.0
     tw, th = 14.5, 7.6
 
-    # Build isometric base grid + towers sorted back-to-front (increasing w + d)
     tiles_svg = []
     towers_svg = []
-    # Subtle ambient stars
     stars = [
         (335, 86, 1.3), (382, 68, 1.1), (445, 74, 1.5), (518, 56, 1.2),
         (615, 62, 1.4), (705, 78, 1.1), (775, 96, 1.5), (812, 134, 1.2),
@@ -121,7 +117,6 @@ def build_svg(counts: dict[str, int], username: str) -> str:
             if not (0 <= d < n_days):
                 continue
             val = grid[w][d]
-            # Draw floor tile
             p0 = iso_project(w, d, 0, ox, oy, tw, th)
             p1 = iso_project(w + 0.92, d, 0, ox, oy, tw, th)
             p2 = iso_project(w + 0.92, d + 0.92, 0, ox, oy, tw, th)
@@ -131,10 +126,8 @@ def build_svg(counts: dict[str, int], username: str) -> str:
             tiles_svg.append(f'    <polygon points="{pts}" fill="{floor_fill}" stroke="#164e56" stroke-width="0.7"/>')
 
             if val > 0:
-                # Non-linear height so 1..17 commits form a dramatic, varied skyline (18..112 px!)
                 ratio = (val / max_cell) ** 0.72
                 h = 18.0 + ratio * 94.0
-                # Choose emerald/cyan tier
                 if ratio > 0.72:
                     c_top, c_left, c_right, glow = "#a7f3d0", "#10b981", "#047857", True
                 elif ratio > 0.40:
@@ -142,7 +135,6 @@ def build_svg(counts: dict[str, int], username: str) -> str:
                 else:
                     c_top, c_left, c_right, glow = "#34d399", "#059669", "#065f46", False
 
-                # Base and top corners (slightly inset for clean architectural gaps)
                 gap = 0.08
                 bw0, bw1 = w + gap, w + 0.92 - gap
                 bd0, bd1 = d + gap, d + 0.92 - gap
@@ -166,7 +158,6 @@ def build_svg(counts: dict[str, int], username: str) -> str:
                     f'<polygon points="{top_pts}" fill="{c_top}" stroke="#d1fae5" stroke-width="0.6"/>'
                     f"</g>"
                 )
-                # Window slits on taller skyscrapers
                 if h > 42:
                     steps = int((h - 14) // 13)
                     for st in range(1, steps + 1):
@@ -229,7 +220,7 @@ def build_svg(counts: dict[str, int], username: str) -> str:
   <text x="30" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="44" font-weight="800" fill="#ffffff">{total}</text>
   <text x="30" y="174" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="600" fill="#99f6e4">{active_days} active days</text>
   <text x="30" y="196" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13.5" font-weight="600" fill="#5eead4">Busiest day: {busiest} commits</text>
-  <text x="30" y="222" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#64748b">GitHub + KM3NeT GitLab synced</text>
+  <text x="30" y="222" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#64748b">Updated daily via GitHub Actions</text>
 
   <text x="850" y="72" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#5eead4" opacity="0.7">3D Isometric Contribution Skyline</text>
 
@@ -270,34 +261,24 @@ def build_svg(counts: dict[str, int], username: str) -> str:
   <rect x="196" y="453" width="190" height="8" rx="4" fill="#0f2937"/>
   <rect x="196" y="453" width="12" height="8" rx="4" fill="url(#barCfg)"/>
 
-  <!-- Bottom Right Panel: Featured Projects -->
+  <!-- Bottom Right Panel: Active Research Repository (km3net_pipeline only) -->
   <rect x="422" y="330" width="436" height="150" rx="12" fill="#071722" stroke="#134252" stroke-width="1"/>
-  <text x="440" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#94a3b8">Projects.list <tspan fill="#2dd4bf">./projects.sh --all</tspan></text>
-  <text x="842" y="355" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#64748b">2 pinned</text>
+  <text x="440" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#94a3b8">Active.repo <tspan fill="#2dd4bf">./km3net_pipeline</tspan></text>
+  <text x="842" y="355" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#64748b">private</text>
 
-  <!-- Card 1 -->
-  <rect x="436" y="368" width="198" height="98" rx="10" fill="#0a202e" stroke="#1e495c" stroke-width="1"/>
-  <circle cx="450" cy="384" r="4" fill="#38bdf8"/>
-  <text x="460" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#f8fafc">km3net_pipeline</text>
-  <text x="446" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10.5" fill="#94a3b8">v10 DST + XGBoost BDT</text>
-  <text x="446" y="422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10.5" fill="#94a3b8">ARCA21 &amp; ARCA28</text>
-  <rect x="446" y="436" width="48" height="18" rx="5" fill="#0f3344"/><text x="470" y="448" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#38bdf8">python</text>
-  <rect x="500" y="436" width="44" height="18" rx="5" fill="#0f3344"/><text x="522" y="448" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#2dd4bf">slurm</text>
-  <circle cx="606" cy="414" r="18" fill="none" stroke="#163c4c" stroke-width="3.5"/>
-  <circle cx="606" cy="414" r="18" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-dasharray="102 12" transform="rotate(-90 606 414)"/>
-  <text x="606" y="418" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#e2e8f0">92%</text>
+  <rect x="438" y="368" width="404" height="98" rx="10" fill="#0a202e" stroke="#1e495c" stroke-width="1"/>
+  <circle cx="456" cy="388" r="4.5" fill="#38bdf8"/>
+  <text x="468" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#f8fafc">km3net_pipeline</text>
+  <rect x="752" y="378" width="76" height="20" rx="10" fill="#0f3344" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="790" y="392" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#5eead4">KM3NeT</text>
 
-  <!-- Card 2 -->
-  <rect x="646" y="368" width="198" height="98" rx="10" fill="#0a202e" stroke="#1e495c" stroke-width="1"/>
-  <circle cx="660" cy="384" r="4" fill="#c084fc"/>
-  <text x="670" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#f8fafc">Ananas PS</text>
-  <text x="656" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10.5" fill="#94a3b8">Point-source sensitivity</text>
-  <text x="656" y="422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10.5" fill="#94a3b8">C++ ROOT ingredients</text>
-  <rect x="656" y="436" width="40" height="18" rx="5" fill="#23193b"/><text x="676" y="448" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#c084fc">c++</text>
-  <rect x="702" y="436" width="44" height="18" rx="5" fill="#23193b"/><text x="724" y="448" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#f472b6">root</text>
-  <circle cx="816" cy="414" r="18" fill="none" stroke="#261c3d" stroke-width="3.5"/>
-  <circle cx="816" cy="414" r="18" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-dasharray="86 28" transform="rotate(-90 816 414)"/>
-  <text x="816" y="418" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#e2e8f0">76%</text>
+  <text x="452" y="416" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" fill="#cbd5e1">Modular v10 DST extraction (ROOT.RDataFrame), two-stage</text>
+  <text x="452" y="432" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11.5" fill="#94a3b8">XGBoost + Optuna BDTs (ARCA21 &amp; ARCA28) &amp; HPC workflows.</text>
+
+  <rect x="452" y="443" width="54" height="17" rx="5" fill="#0f3344"/><text x="479" y="455" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#38bdf8">python</text>
+  <rect x="512" y="443" width="60" height="17" rx="5" fill="#0f3344"/><text x="542" y="455" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#2dd4bf">xgboost</text>
+  <rect x="578" y="443" width="46" height="17" rx="5" fill="#1e293b"/><text x="601" y="455" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#c084fc">root</text>
+  <rect x="630" y="443" width="50" height="17" rx="5" fill="#1e293b"/><text x="655" y="455" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#34d399">slurm</text>
 </svg>
 """
 

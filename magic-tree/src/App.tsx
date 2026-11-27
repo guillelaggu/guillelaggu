@@ -26,6 +26,11 @@ import {
 } from './ui/icons';
 
 const DEFAULT_URL = 'https://github.com/guillelaggu';
+const INITIAL_URL = (() => {
+  if (typeof window === 'undefined') return DEFAULT_URL;
+  const param = new URLSearchParams(window.location.search).get('url')?.trim();
+  return param && /^https?:\/\//i.test(param) ? param : DEFAULT_URL;
+})();
 const SEASON_ICONS: Record<SeasonId, () => React.ReactElement> = {
   spring: SpringIcon,
   summer: SummerIcon,
@@ -47,8 +52,8 @@ export default function App() {
   const sceneRef = useRef<MagicTreeScene | null>(null);
   const ambienceRef = useRef<Ambience | null>(null);
 
-  const [draft, setDraft] = useState(DEFAULT_URL);
-  const [committed, setCommitted] = useState(DEFAULT_URL);
+  const [draft, setDraft] = useState(INITIAL_URL);
+  const [committed, setCommitted] = useState(INITIAL_URL);
   const [season, setSeason] = useState<SeasonId>('spring');
   const [species, setSpecies] = useState<SpeciesId>('willow');
   const [blossom, setBlossom] = useState<BlossomId>('blush');

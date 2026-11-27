@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="./assets/hero-banner.svg" alt="Guillermo Lagunas Gual — Astroparticle Physics @ IFIC" width="100%"/>
+  <img src="./assets/hero-banner.svg" alt="Guillermo Lagunas Gualda — Astroparticle Physics @ IFIC" width="100%"/>
 </p>
 
 <p align="center">
-  <a href="mailto:guillelaggu@gmail.com"><img src="https://img.shields.io/badge/Email-guillelaggu%40gmail.com-0ea5e9?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-  <a href="https://orcid.org/0000-0000-0000-0000"><img src="https://img.shields.io/badge/ORCID-Profile-a6ce39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID"/></a>
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://YOUR-THESIS-LINK"><img src="https://img.shields.io/badge/MSc_Thesis-Read-818cf8?style=for-the-badge&logo=readthedocs&logoColor=white" alt="MSc Thesis"/></a>
+  <a href="mailto:Guillermo.Lagunas@ific.uv.es"><img src="https://img.shields.io/badge/Email-Guillermo.Lagunas%40ific.uv.es-0ea5e9?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://www.linkedin.com/in/guillermo-lagunas-gualda-003577328/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://guillelaggu.github.io/guillelaggu/?url=https%3A%2F%2Fgithub.com%2Fguillelaggu"><img src="https://img.shields.io/badge/Share_Profile-3D_Magic_Tree_QR-14b8a6?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Share Profile via 3D Magic Tree QR"/></a>
+  <!-- Uncomment after uploading docs/MSc_Thesis.pdf or adding your Zenodo/Roderic link:
+  <a href="./docs/MSc_Thesis.pdf"><img src="https://img.shields.io/badge/MSc_Thesis-Read_PDF-818cf8?style=for-the-badge&logo=readthedocs&logoColor=white" alt="MSc Thesis"/></a>
+  -->
 </p>
 
 ---
@@ -15,7 +17,7 @@
 
 - **PhD Student** within the **KM3NeT Collaboration** at the **Instituto de Física Corpuscular (IFIC, CSIC–UV)**.
 - **Education**: BSc in Physics at **University of Valencia** · MSc in Advanced Physics at **University of Valencia**.
-- **Research Focus**: High-energy neutrino astronomy, Boosted Decision Trees (XGBoost + Optuna), C++ `ROOT.RDataFrame` DST pipelines, and point-source sensitivity analyses on **CC-IN2P3**.
+- **Research Focus**: High-energy neutrino astronomy, Boosted Decision Trees (XGBoost + Optuna), C++ `ROOT.RDataFrame` DST pipelines, and HPC workflows on **CC-IN2P3**.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
@@ -69,37 +71,8 @@
 
 ---
 
-### Interactive 3D Magic Tree QR
-
-<p align="center">
-  <a href="https://guillelaggu.github.io/guillelaggu/">
-    <img src="./assets/magic-tree-qr.gif" width="340" alt="Interactive Magic Tree QR — github.com/guillelaggu"/>
-  </a>
-</p>
-<p align="center">
-  <a href="https://guillelaggu.github.io/guillelaggu/"><img src="https://img.shields.io/badge/Open_Interactive_3D_Tree-2dd4bf?style=for-the-badge&logo=threedotjs&logoColor=041019" alt="Open Interactive 3D Tree"/></a>
-</p>
-
----
-
-### Featured Projects
+### Featured Project
 
 | Project | Description | Stack |
 | :--- | :--- | :--- |
-| **[`km3net_pipeline`](https://github.com/guillelaggu/km3net_pipeline)** | Modular KM3NeT `v10` DST extraction (`ROOT.RDataFrame`), two-stage XGBoost + Optuna BDTs (`ARCA21`/`ARCA28`), blinded Data/MC plotting & ANANAS export. | `Python`, `C++`, `ROOT`, `XGBoost`, `Optuna`, `SLURM` |
-| **KM3NeT Point-Source Sensitivities (`Ananas`)** | Ingredient creation, pseudo-experiments, and discovery/sensitivity curves for ARCA21 & ARCA28 tracks and showers. | `C++`, `ROOT`, `Bash` |
-
----
-
-### Community Chess
-
-<!-- CHESS_START -->
-<p align="center">
-  <img src="./assets/chess-board.svg" width="400" alt="Interactive Community Chess Board"/>
-</p>
-<p align="center"><b>Black to move</b> · Last move: <code>g1f3</code></p>
-<p align="center">
-  <a href="https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+b8c6&body=Replace+b8c6+in+the+title+with+any+legal+UCI+move+(e.g.+b8c6,+g8f6,+e2e4)+and+click+Submit!"><img src="https://img.shields.io/badge/Play_Next_Move-14b8a6?style=for-the-badge&logo=lichess&logoColor=white" alt="Play Next Move"/></a>
-  <a href="https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+new&body=Click+Submit+to+start+a+fresh+game!"><img src="https://img.shields.io/badge/New_Game-334155?style=for-the-badge&logo=github&logoColor=white" alt="New Game"/></a>
-</p>
-<!-- CHESS_END -->
+| **[`km3net_pipeline`](https://github.com/guillelaggu/km3net_pipeline)** | Modular KM3NeT `v10` DST extraction (`ROOT.RDataFrame`), two-stage XGBoost + Optuna BDTs (`ARCA21`/`ARCA28`), and blinded Data/MC diagnostics on CC-IN2P3. | `Python`, `C++`, `ROOT`, `XGBoost`, `Optuna`, `SLURM` |
