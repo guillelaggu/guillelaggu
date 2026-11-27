@@ -32,8 +32,8 @@
 ### Cosmic & Deep-Sea ASCII Art
 
 <p align="center">
-  <img src="./assets/ascii-blackhole.svg" width="48%" alt="Animated ASCII Black Hole"/>
-  <img src="./assets/ascii-jellyfish.svg" width="48%" alt="Animated Deep-Sea ASCII Jellyfish"/>
+  <img src="./assets/blackhole.gif" width="48%" alt="JIN2-ASCII Black Hole"/>
+  <a href="https://www.ascii-magic.com/ascii/jellyfish"><img src="./assets/ascii-jellyfish.svg" width="48%" alt="Deep-Sea ASCII Jellyfish"/></a>
 </p>
 
 ---
