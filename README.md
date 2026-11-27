@@ -6,9 +6,7 @@
   <a href="mailto:Guillermo.Lagunas@ific.uv.es"><img src="https://img.shields.io/badge/Email-Guillermo.Lagunas%40ific.uv.es-0ea5e9?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
   <a href="https://www.linkedin.com/in/guillermo-lagunas-gualda-003577328/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://guillelaggu.github.io/guillelaggu/?url=https%3A%2F%2Fgithub.com%2Fguillelaggu"><img src="https://img.shields.io/badge/Share_Profile-3D_Magic_Tree_QR-14b8a6?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Share Profile via 3D Magic Tree QR"/></a>
-  <!-- Uncomment after uploading docs/MSc_Thesis.pdf or adding your Zenodo/Roderic link:
-  <a href="./docs/MSc_Thesis.pdf"><img src="https://img.shields.io/badge/MSc_Thesis-Read_PDF-818cf8?style=for-the-badge&logo=readthedocs&logoColor=white" alt="MSc Thesis"/></a>
-  -->
+  <a href="https://github.com/guillelaggu/guillelaggu/blob/main/TFM_GLG.pdf"><img src="https://img.shields.io/badge/MSc_Thesis-Read_PDF-818cf8?style=for-the-badge&logo=readthedocs&logoColor=white" alt="MSc Thesis"/></a>
 </p>
 
 ---
