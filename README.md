@@ -43,7 +43,7 @@
 -->
 <p align="center">
   <a href="https://github.com/JIN2-ASCII/-JIN2-ASCII/tree/main/BLACK-HOLE"><img src="./assets/blackhole.gif" width="48%" alt="JIN2-ASCII Black Hole"/></a>
-  <!-- ASCII_RIGHT_START --><a href="https://www.ascii-magic.com/ascii/spiral-galaxy"><img src="./assets/spiral-galaxy.gif" width="48%" alt="ASCII Spiral Galaxy"/></a><!-- ASCII_RIGHT_END -->
+  <!-- ASCII_RIGHT_START --><a href="https://www.ascii-magic.com/ascii/meteor-shower"><img src="./assets/meteor-shower.gif" width="48%" alt="ASCII Meteor Shower Lake"/></a><!-- ASCII_RIGHT_END -->
 </p>
 
 <details>
