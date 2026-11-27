@@ -1,0 +1,59 @@
+name: Switch Right-Side ASCII Art
+
+on:
+  workflow_dispatch:
+    inputs:
+      art:
+        description: "Choose which animated ASCII artwork appears next to the Black Hole"
+        required: true
+        default: "spiral-galaxy"
+        type: choice
+        options:
+          - spiral-galaxy
+          - jellyfish
+          - meteor-shower
+          - goldfish-tank
+          - koi-pond-ripples
+
+permissions:
+  contents: write
+
+jobs:
+  switch-art:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap ASCII artwork in README.md
+        env:
+          ART: ${{ inputs.art }}
+        run: |
+          python3 - <<'EOF'
+          import os, re
+          from pathlib import Path
+
+          art = os.environ["ART"]
+          titles = {
+              "spiral-galaxy": "Spiral Galaxy",
+              "jellyfish": "Deep-Sea Jellyfish",
+              "meteor-shower": "Meteor Shower Lake",
+              "goldfish-tank": "Goldfish Tank",
+              "koi-pond-ripples": "Koi Pond Ripples",
+          }
+          url = f"https://www.ascii-magic.com/ascii/{art}"
+          alt = f"ASCII {titles.get(art, art)}"
+          new_tag = (
+              f'<!-- ASCII_RIGHT_START -->'
+              f'<a href="{url}"><img src="./assets/{art}.gif" width="48%" alt="{alt}"/></a>'
+              f'<!-- ASCII_RIGHT_END -->'
+          )
+          p = Path("README.md")
+          txt = p.read_text()
+          updated = re.sub(r"<!-- ASCII_RIGHT_START -->.*?<!-- ASCII_RIGHT_END -->", new_tag, txt, flags=re.S)
+          p.write_text(updated)
+          EOF
+      - name: Commit & push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add README.md
+          git diff --staged --quiet || (git commit -m "art: switch right ASCII art to ${{ inputs.art }}" && git pull --rebase && git push)

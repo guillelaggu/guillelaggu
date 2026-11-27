@@ -31,35 +31,53 @@
 
 ### Cosmic & Deep-Sea ASCII Art
 
+<!--
+  Swap the right-side artwork anytime via:
+  Actions -> "Switch Right-Side ASCII Art" -> Run workflow (dropdown)
+  OR replace the filename below with any of:
+    ./assets/spiral-galaxy.gif
+    ./assets/jellyfish.gif
+    ./assets/meteor-shower.gif
+    ./assets/goldfish-tank.gif
+    ./assets/koi-pond-ripples.gif
+-->
 <p align="center">
   <a href="https://github.com/JIN2-ASCII/-JIN2-ASCII/tree/main/BLACK-HOLE"><img src="./assets/blackhole.gif" width="48%" alt="JIN2-ASCII Black Hole"/></a>
-  <a href="https://www.ascii-magic.com/ascii/jellyfish"><img src="./assets/jellyfish.gif" width="48%" alt="Deep-Sea ASCII Jellyfish"/></a>
+  <!-- ASCII_RIGHT_START --><a href="https://www.ascii-magic.com/ascii/spiral-galaxy"><img src="./assets/spiral-galaxy.gif" width="48%" alt="ASCII Spiral Galaxy"/></a><!-- ASCII_RIGHT_END -->
 </p>
+
+<details>
+  <summary><b>Browse all 5 swappable ASCII artworks</b></summary>
+  <p align="center">
+    <a href="https://www.ascii-magic.com/ascii/spiral-galaxy"><img src="./assets/spiral-galaxy.gif" width="31%" alt="Spiral Galaxy"/></a>
+    <a href="https://www.ascii-magic.com/ascii/meteor-shower"><img src="./assets/meteor-shower.gif" width="31%" alt="Meteor Shower"/></a>
+    <a href="https://www.ascii-magic.com/ascii/jellyfish"><img src="./assets/jellyfish.gif" width="31%" alt="Jellyfish"/></a>
+  </p>
+  <p align="center">
+    <a href="https://www.ascii-magic.com/ascii/goldfish-tank"><img src="./assets/goldfish-tank.gif" width="31%" alt="Goldfish Tank"/></a>
+    <a href="https://www.ascii-magic.com/ascii/koi-pond-ripples"><img src="./assets/koi-pond-ripples.gif" width="31%" alt="Koi Pond Ripples"/></a>
+  </p>
+</details>
 
 ---
 
 ### 3D Contribution City
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution City" width="100%"/>
+  <img src="./assets/contribution-city.svg" alt="3D Contribution City Dashboard" width="100%"/>
 </p>
 
 ---
 
-### GitHub Stats & Interactive Magic Tree QR
+### Interactive 3D Magic Tree QR
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=guillelaggu&theme=tokyonight&hide_border=true" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=guillelaggu&layout=compact&theme=tokyonight&hide_border=true" height="165"/>
-</p>
-
-<p align="center">
-  <a href="https://magic-tree-three.vercel.app">
-    <img src="./assets/magic-tree-qr.gif" width="280" alt="Interactive Magic Tree QR Code — github.com/guillelaggu"/>
+  <a href="https://guillelaggu.github.io/guillelaggu/">
+    <img src="./assets/magic-tree-qr.gif" width="340" alt="Interactive Magic Tree QR — github.com/guillelaggu"/>
   </a>
 </p>
 <p align="center">
-  <sub>Scan the QR to open <code>github.com/guillelaggu</code> · Inspired by <a href="https://github.com/Slifronic/magic-tree">Slifronic/magic-tree</a> (click to explore in 3D)</sub>
+  <a href="https://guillelaggu.github.io/guillelaggu/"><img src="https://img.shields.io/badge/Open_Interactive_3D_Tree-2dd4bf?style=for-the-badge&logo=threedotjs&logoColor=041019" alt="Open Interactive 3D Tree"/></a>
 </p>
 
 ---
@@ -73,13 +91,15 @@
 
 ---
 
-### Play Chess Against Visitors
+### Community Chess
 
 <!-- CHESS_START -->
-<p align="center"><img src="./assets/chess-board.svg" width="380" alt="Interactive Chess Board"/></p>
-
-<p align="center">**Turn:** White</p>
-
-<p align="center"><b>Quick moves:</b> [`e2e4`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+e2e4&body=Just+click+Submit+to+play+e2e4!) · [`d2d4`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+d2d4&body=Just+click+Submit+to+play+d2d4!) · [`c2c4`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+c2c4&body=Just+click+Submit+to+play+c2c4!) · [`g1f3`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+g1f3&body=Just+click+Submit+to+play+g1f3!) · [`b1c3`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+b1c3&body=Just+click+Submit+to+play+b1c3!) · [`g1h3`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+g1h3&body=Just+click+Submit+to+play+g1h3!) · [`b1a3`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+b1a3&body=Just+click+Submit+to+play+b1a3!) · [`h2h3`](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+h2h3&body=Just+click+Submit+to+play+h2h3!)</p>
-<p align="center">[Play Any Move](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+e2e4&body=Replace+e2e4+in+the+title+with+any+legal+UCI+move+and+click+Submit!) · [Start New Game](https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+new&body=Reset+board)</p>
+<p align="center">
+  <img src="./assets/chess-board.svg" width="400" alt="Interactive Community Chess Board"/>
+</p>
+<p align="center"><b>Black to move</b> · Last move: <code>g1f3</code></p>
+<p align="center">
+  <a href="https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+b8c6&body=Replace+b8c6+in+the+title+with+any+legal+UCI+move+(e.g.+b8c6,+g8f6,+e2e4)+and+click+Submit!"><img src="https://img.shields.io/badge/Play_Next_Move-14b8a6?style=for-the-badge&logo=lichess&logoColor=white" alt="Play Next Move"/></a>
+  <a href="https://github.com/guillelaggu/guillelaggu/issues/new?title=chess%3A+new&body=Click+Submit+to+start+a+fresh+game!"><img src="https://img.shields.io/badge/New_Game-334155?style=for-the-badge&logo=github&logoColor=white" alt="New Game"/></a>
+</p>
 <!-- CHESS_END -->
